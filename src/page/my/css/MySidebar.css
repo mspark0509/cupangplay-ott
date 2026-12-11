@@ -1,0 +1,224 @@
+/* size */
+/* size */
+/* size */
+.my-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+}
+.my-sidebar .my-profile {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #202123;
+  border-radius: 8px;
+}
+.my-sidebar .my-profile .my-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.my-sidebar .my-profile .my-profile-info .my-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0084FF, #006bc6);
+}
+.my-sidebar .my-profile .my-profile-info .my-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.my-sidebar .my-profile .my-profile-info .my-username {
+  min-width: 0;
+  flex: 1;
+  font-family: "Pretendard", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #FFFFFF;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.my-sidebar .my-profile .my-profile-info .profile-change {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: #303030;
+  color: #D4D4D4;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.my-sidebar .my-profile .my-profile-info .profile-change:hover {
+  background: #404040;
+  color: #FFFFFF;
+}
+.my-sidebar .my-profile .my-premium {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.my-sidebar .my-profile .my-premium > img:first-child:not(:last-child) {
+  max-width: 160px;
+  height: auto;
+  object-fit: contain;
+}
+.my-sidebar .my-profile .my-premium .my-pass-icons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+.my-sidebar .my-profile .my-premium .my-pass-icon {
+  display: block;
+  width: 100%;
+  max-width: 95px;
+  height: 28px;
+  object-fit: contain;
+  object-position: left center;
+}
+.my-sidebar .my-profile .my-premium > img:last-child {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: auto;
+  object-fit: contain;
+}
+.my-sidebar .my-menu {
+  width: 100%;
+  background: #222222;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.my-sidebar .my-menu ul li {
+  border-bottom: 1px solid #262626;
+}
+.my-sidebar .my-menu ul li:last-child {
+  border-bottom: none;
+}
+.my-sidebar .my-menu ul li a,
+.my-sidebar .my-menu ul li .my-menu-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.3em 0.9em;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #D4D4D4;
+  font-family: "Pretendard", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.my-sidebar .my-menu ul li a:hover,
+.my-sidebar .my-menu ul li .my-menu-button:hover {
+  background: #303135;
+  color: #FFFFFF;
+}
+.my-sidebar .my-menu ul li a:focus-visible,
+.my-sidebar .my-menu ul li .my-menu-button:focus-visible {
+  outline: 2px solid #0084FF;
+  outline-offset: -2px;
+}
+.my-sidebar .my-premium .my-pass-guide {
+  font-size: 14px;
+  font-weight: 400;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .my-sidebar {
+    width: 200px;
+  }
+  .my-sidebar .my-profile {
+    padding: 12px;
+  }
+  .my-sidebar .my-profile .my-profile-info {
+    gap: 8px;
+  }
+  .my-sidebar .my-profile .my-profile-info .my-username {
+    font-size: 16px;
+  }
+  .my-sidebar .my-profile .my-profile-info .profile-change {
+    font-size: 13px;
+  }
+  .my-sidebar .my-profile .my-premium .my-pass-guide {
+    font-size: 12px;
+  }
+  .my-sidebar .my-menu ul li a,
+  .my-sidebar .my-menu ul li .my-menu-button {
+    padding: 0.3em 0.9em;
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .my-sidebar {
+    width: 100%;
+  }
+  .my-sidebar .my-profile {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 0;
+    background: #202123;
+    border-radius: 8px;
+  }
+  .my-sidebar .my-profile .my-profile-info {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .my-sidebar .my-profile .my-profile-info .my-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .my-sidebar .my-profile .my-profile-info .my-username {
+    font-size: 18px;
+  }
+  .my-sidebar .my-profile .my-profile-info .profile-change {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  .my-sidebar .my-profile .my-premium .my-pass-guide {
+    font-size: 16px;
+    white-space: normal;
+    text-align: left;
+  }
+  .my-sidebar .my-profile .my-premium .my-pass-icons {
+    gap: 8px;
+  }
+  .my-sidebar .my-profile .my-premium .my-pass-icon {
+    max-width: 85px;
+    height: 24px;
+  }
+  .my-sidebar .my-menu {
+    width: 100%;
+    background: #202123;
+    border-radius: 12px;
+  }
+  .my-sidebar .my-menu ul li a,
+  .my-sidebar .my-menu ul li .my-menu-button {
+    min-height: 56px;
+    padding: 0.3em 0.9em;
+    font-size: 16px;
+  }
+}

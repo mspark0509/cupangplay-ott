@@ -1,0 +1,96 @@
+@use "../../../scss/variables" as *;
+@use "../../../scss/mixins" as *;
+
+.mypage {
+    min-height: 100vh;
+    background: $color-bg;
+
+    .mypage-inner {
+        width: 100%;
+        padding: 50px $padding-main 100px;
+
+        @include flex(null, flex-start);
+    }
+
+    .mypage-content {
+        flex: 1;
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+        overflow: hidden;
+        padding-left: 32px;
+    }
+}
+
+// ========================================
+// 반응형
+// ========================================
+
+// 태블릿
+@media (min-width: 768px) and (max-width: 1279px) {
+    .mypage {
+        .mypage-inner {
+            padding: 40px 40px 80px;
+            gap: 24px;
+        }
+    }
+}
+
+
+/* PC / 태블릿에서는 모바일 전용 영역 숨기기 */
+.mypage-mobile-profile,
+.mypage-mobile-menu {
+    display: none;
+}
+
+
+/* 모바일 */
+@media (max-width: 767px) {
+    .mypage {
+        .mypage-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 24px 20px 60px;
+        }
+
+        // PC / 태블릿 사이드바 숨기기
+        .mypage-desktop-sidebar {
+            display: none;
+        }
+
+        // 모바일 프로필
+        .mypage-mobile-profile {
+            display: block;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        // 콘텐츠 목록
+        .mypage-content {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-width: 0;
+            flex: none;
+            gap: 40px;
+            padding-left: 0;
+            overflow: visible;
+        }
+
+        // 콘텐츠 섹션 공통
+        .mypage-content>section {
+            width: 100%;
+            min-width: 0;
+        }
+
+        // 모바일 하단 메뉴
+        .mypage-mobile-menu {
+            display: block;
+            width: 100%;
+            margin-top: 40px;
+        }
+    }
+}

@@ -1,0 +1,527 @@
+@use "../../../scss/variables" as *;
+
+.my-history {
+    width: 100%;
+    min-height: 100vh;
+    background: $color-bg;
+    color: $color-text-pri;
+
+    // 모바일 전용 요소
+    .my-history-mobile-title,
+    .my-history-mobile-actions {
+        display: none;
+    }
+
+    .my-history-inner {
+        width: 100%;
+        padding: 50px $padding-main 100px;
+    }
+
+    // ========================================
+    // 상단 콘텐츠 탭
+    // ========================================
+    .my-history-tabs {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+
+        width: 100%;
+        padding-bottom: 24px;
+        border-bottom: 2px solid $color-border-light;
+
+        // 뒤로가기 버튼
+        .my-history-back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            margin-right: -20px;
+
+            img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+            }
+
+            &:hover {
+                opacity: 0.7;
+            }
+        }
+
+        a {
+            font-family: $font-main;
+            font-size: 24px;
+            font-weight: 500;
+            color: $color-text-sec2;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $color-text-pri;
+            }
+
+            &.active {
+                color: $color-text-pri;
+                font-weight: 600;
+            }
+        }
+    }
+
+    // ========================================
+    // 장르 필터 + 편집 메뉴
+    // ========================================
+    .my-history-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+
+        width: 100%;
+        margin: 28px 0 32px;
+    }
+
+    // 장르 필터
+    .my-history-genres {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 28px;
+
+        button {
+            padding: 0;
+            border: none;
+            background: transparent;
+
+            font-family: $font-main;
+            font-size: 18px;
+            font-weight: 500;
+            color: $color-text-sec2;
+
+            cursor: pointer;
+            transition: color 0.2s;
+
+            &:hover,
+            &.active {
+                color: $color-text-pri;
+            }
+        }
+    }
+
+    // 오른쪽 편집 메뉴
+    .my-history-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        flex-shrink: 0;
+
+        button {
+            padding: 0;
+            border: none;
+            background: transparent;
+
+            font-family: $font-main;
+            font-size: 16px;
+            font-weight: 500;
+            color: $color-text-sec2;
+            white-space: nowrap;
+
+            cursor: pointer;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $color-text-pri;
+            }
+
+            &.delete {
+                color: #ff5555;
+            }
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    // ========================================
+    // 콘텐츠 목록
+    // ========================================
+    .my-history-grid {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 32px 20px;
+    }
+
+    .my-history-item {
+        min-width: 0;
+    }
+
+    // 콘텐츠 썸네일
+    .my-history-thumbnail {
+        position: relative;
+        display: block;
+
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        padding: 0;
+
+        border: none;
+        border-radius: 8px;
+        background: #404040;
+        overflow: hidden;
+
+        cursor: pointer;
+
+        // 편집 모드가 아닐 때 비활성화
+        &:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-pri;
+            outline-offset: 3px;
+        }
+    }
+
+    .my-history-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    // 임시 이미지 영역
+    .my-history-placeholder {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        height: 100%;
+        padding: 12px;
+
+        font-size: 18px;
+        font-weight: 500;
+        color: $color-text-pri;
+        text-align: center;
+    }
+
+    // 시청 진행바
+    .my-history-progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        z-index: 1;
+
+        display: block;
+        height: 4px;
+        background: $color-pri;
+    }
+
+    // ========================================
+    // 편집 모드 오버레이
+    // ========================================
+    .my-history-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 13px;
+
+        background: rgba(0, 0, 0, 0.45);
+
+        &.selected {
+            background: rgba(0, 0, 0, 0.65);
+        }
+    }
+
+    // 체크 아이콘
+    .my-history-check {
+        display: block;
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+    }
+
+    // ========================================
+    // 콘텐츠 정보
+    // ========================================
+    .my-history-info {
+        margin-top: 12px;
+
+        h3 {
+            margin: 0;
+            font-family: $font-main;
+            font-size: 18px;
+            font-weight: 500;
+            color: $color-text-pri;
+
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        p {
+            margin-top: 6px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: $color-text-sec1;
+        }
+    }
+
+    // 시청내역이 없을 때
+    .my-history-empty {
+        padding: 100px 20px;
+        font-size: 18px;
+        color: $color-text-sec2;
+        text-align: center;
+    }
+}
+
+// ========================================
+// 반응형
+// ========================================
+
+// 태블릿
+@media (min-width: 768px) and (max-width: 1279px) {
+    .my-history {
+        .my-history-inner {
+            padding: 40px 40px 80px;
+        }
+
+        .my-history-tabs {
+            gap: 28px;
+
+            a {
+                font-size: 20px;
+            }
+        }
+
+        .my-history-genres {
+            gap: 20px;
+
+            button {
+                font-size: 16px;
+            }
+        }
+
+        .my-history-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px 16px;
+        }
+
+        .my-history-back {
+            margin-right: -12px; // 실제 간격 16px
+        }
+    }
+}
+
+// 모바일
+@media (max-width: 767px) {
+    .my-history {
+        .my-history-inner {
+            padding: 30px 20px 60px;
+        }
+
+        // 모바일 상단 헤더
+        .my-history-tabs {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 0;
+            border-bottom: none;
+            overflow: visible;
+
+            // 기존 콘텐츠 탭 숨기기
+            >a:not(.my-history-back) {
+                display: none;
+            }
+
+            .my-history-back {
+                display: flex;
+                margin-right: 0;
+                width: 24px;
+                height: 24px;
+            }
+
+            .my-history-mobile-title {
+                display: block;
+                margin: 0;
+                font-size: 20px;
+                font-weight: 600;
+                color: $color-text-pri;
+            }
+
+            .my-history-mobile-actions {
+                display: flex;
+                margin-left: auto;
+
+                button {
+                    padding: 0;
+                    border: none;
+                    background: transparent;
+                    color: $color-text-sec2;
+                    font-size: 14px;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        // 필터 및 편집 영역
+        .my-history-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        // 장르 필터
+        .my-history-genres {
+            flex-wrap: nowrap;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            button {
+                flex-shrink: 0;
+                padding: 10px 18px;
+                border-radius: 50px;
+                background: #202123;
+                color: $color-text-pri;
+                font-size: 14px;
+
+                &.active {
+                    background: #fff;
+                    color: #111;
+                }
+            }
+        }
+
+        // 일반 상태에서는 기존 편집 버튼 숨기기
+        .my-history-actions {
+            display: none;
+        }
+
+        // 편집 모드에서는 삭제/전체선택 버튼 표시
+        &:has(.my-history-mobile-actions button) {
+            .my-history-toolbar {
+                .my-history-actions:has(.delete) {
+                    display: flex;
+                    justify-content: flex-end;
+
+                    button:last-child {
+                        display: none; // 완료 버튼은 상단 헤더에 있음
+                    }
+                }
+            }
+        }
+
+        // 콘텐츠 목록 세로 정렬
+        .my-history-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        // 편집 모드 콘텐츠 카드
+        .my-history-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .my-history-thumbnail {
+            width: 45%;
+            flex-shrink: 0;
+        }
+
+        .my-history-info {
+            flex: 1;
+            min-width: 0;
+            margin-top: 0;
+
+            h3 {
+                font-size: 16px;
+                white-space: normal;
+                line-height: 1.4;
+            }
+
+            p {
+                font-size: 13px;
+            }
+        }
+
+        .my-history-overlay {
+            padding: 8px;
+        }
+
+        .my-history-check {
+            width: 24px;
+            height: 24px;
+        }
+
+        .my-history-placeholder {
+            font-size: 14px;
+        }
+
+        .my-history-empty {
+            padding: 80px 16px;
+            font-size: 16px;
+        }
+
+        // 모바일 시청내역 일반 카드
+        .watchRail[data-history-layout="list"] {
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+
+            .contentRail-info {
+                display: grid;
+                grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+                column-gap: 12px;
+                align-items: start;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .contentRail-visual {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+            }
+
+            .contentCard-sportsTitle {
+                grid-column: 2;
+                grid-row: 1;
+                margin: 0;
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 1.4;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .contentCard-resumeInfo {
+                grid-column: 2;
+                grid-row: 2;
+                margin: 6px 0 0;
+                font-size: 13px;
+                color: $color-text-sec1;
+            }
+        }
+    }
+}

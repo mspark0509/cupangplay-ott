@@ -1,0 +1,436 @@
+
+@use "../../../scss/variables" as *;
+@use "../../../scss/mixins" as *;
+ // #################### header
+
+.header {min-height: 70px; padding: clamp(10px, 1.25vw, 18px) $padding-main; font-size: 16px; font-weight: $font-w-M-500; position: sticky; top: 0; left: 0; z-index: 1000; @include trans();
+
+  &.header--league,
+  &.header--league.active {
+    background-color: var(--league-header-color);
+    background-image: var(--league-header-background-image);
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: 100% var(--league-header-background-height, 465px);
+    transition: none;
+
+    .header-nav-menu a {
+      color: #fff;
+      transition: background-color .18s ease;
+
+      &:hover,
+      &.active { background: rgba(255, 255, 255, .2); }
+    }
+
+    .inner .header-right .header-login {
+      border: 1px solid rgba(255, 255, 255, .5);
+      background: rgba(0, 0, 0, .16);
+    }
+  }
+  &.active {background: $color-bg;}
+  &.active .header-search:has(.is-open) {background: $color-border;}
+
+  
+  .inner {@include flex-between(); height: 100%;
+    @include tablet {
+      @include flex-between($ai:flex-start);
+    }
+    
+    
+    .header-left {@include flex-center($gap: 50px);
+      
+      .header-logo {width: 170px;
+        img {width: 100%;}
+
+        @include tablet {
+          width: clamp(130px, 14.17vw, 170px);
+          padding: .5em 0;
+        }
+      }
+      
+      .header-nav-menu {@include flex-center($jc: flex-start);
+
+        @include mobile(620px) {
+          width: 0;
+        }
+
+        li {flex-shrink: 0;}
+
+        a {display: block; padding: .4em 1em; border-radius: 10px; color: rgba(255,255,255,.8); white-space: nowrap; 
+        
+          &:hover {color: #fff;}
+
+          @include mobile(620px) {
+            font-size: clamp(12px, 2.25vw, 14px);
+            padding: .4em .5em;
+          }
+        }
+        .active {background: rgba(255,255,255,.2); color: #fff;}
+
+        // 스포츠
+        .sports a { opacity: .8; padding: .6em 1em;
+          img {display: block; width: auto; height: .7lh;}
+        
+          &:hover {opacity: 1;}
+          &.active {opacity: 1;}
+
+        }
+
+        .wowclip {margin-left: .7em;
+
+          @include mobile(620px) {
+            margin-left: .4em;
+          }
+
+          a {@include flex-center($gap: .2em); border-radius: 20px; padding: .4em .7em .2em; color: #fff; font-family: $font-title; font-size: 14px; line-height: .5em; border: 1px solid #fff; font-weight: 300; opacity: .7;
+          
+            &::before {content: ''; width: 45px; height: 20px; background: url(/images/wow_w.svg) no-repeat center / contain; margin-bottom: .1em;}
+
+            &:hover {opacity: 1;}
+            &.active {background: $color-pri; border: 1px solid $color-pri; opacity: 1;
+            
+              &::before {background-image: url(/images/wow_w.svg);}
+            }
+
+            @include mobile(620px) {
+              font-size: clamp(12px, 2.25vw, 14px);
+              padding: .1em .5em .05em;
+              &::before {width: clamp(30px, 7.25vw, 45px);}
+            }
+          }
+        }
+      }
+
+      @include tablet {
+        @include flex-center($ai:flex-start, $gap: 5px); flex-direction: column;
+      }
+    }
+
+    .header-right {@include flex-center($gap: clamp(5px, 1.38vw, 20px));
+
+      .header-login {background: $color-pri; font-size: 14px; padding: .3em 1em .2em; border-radius: 30px; white-space: nowrap;
+        
+      
+        @include tablet() {
+          font-size: clamp(12px, 1.16vw, 14px);
+        }
+      }
+
+      .header-search {@include flex-center(); height: 44px; position: relative;
+        
+        .header-search-form {@include flex-center(); height: 100%; padding: 5px 10px 5px 15px; border-radius: 30px; @include pos-abs($r:0);
+          &.is-open {gap: 10px; border: 1px solid $color-border-light;}
+  
+          .header-search-btn {width: 20px; height: 20px; background: url(/images/search.svg) no-repeat center / contain;}
+          
+          .header-search-fields {@include flex-between($gap: 10px)}
+
+          input {font-weight: $font-w-R-400; width: 0; opacity: 0; @include trans(); 
+            &::placeholder {color: $color-text-sec1; font-size: 14px;}
+          }
+
+          .search-close {border: 1.5px solid #fff; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; justify-content: center; align-items: center; opacity: .5; display: none;
+
+            &:hover {opacity: 1;}
+            img {width: 20px;}
+          }
+
+          &.is-open { background-color: #262626;
+            input {width: 210px; opacity: 1;}
+            .search-close {display: inline-flex;}
+          }
+          
+        }
+
+      }
+
+      .myPage-btn {width: 35px;
+        img {width: 100%;}
+      }
+    }
+  }
+}
+
+
+// #################### 프로필 드롭다운 추가
+
+.header {
+  .header-right {
+    .header-myPage {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      // 프로필 이미지 버튼
+      .myPage-btn {
+        display: block;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        overflow: hidden;
+        width: clamp(30px, 2.43vw, 35px);
+
+        img {
+          display: block;
+          border-radius: 50%;
+        }
+      }
+
+      // 드롭다운 전체
+      .profile-dropdown {
+        position: absolute;
+        top: calc(100% + 20px);
+        right: 0;
+        width: 350px;
+        padding: 26px 24px 20px;
+        background: #080808;
+        border: 1px solid #333;
+        border-radius: 20px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+        z-index: 1100;
+      }
+
+      // 프로필 정보 영역
+      .profile-dropdown-user {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #333;
+        text-decoration: none;
+        color: #fff;
+
+        .profile-dropdown-avatar {
+          width: 62px;
+          height: 62px;
+          flex-shrink: 0;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .profile-dropdown-user-info {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+
+          strong {
+            font-size: 22px;
+            font-weight: 600;
+          }
+
+          span {
+            color: #aaa;
+            font-size: 15px;
+          }
+        }
+
+        &:hover .profile-dropdown-user-info span {
+          color: #fff;
+        }
+      }
+
+      // 메뉴 목록
+      .profile-dropdown-menu {
+        display: flex;
+        flex-direction: column;
+        padding-top: 14px;
+        gap: 0;
+
+        a,
+        button {
+          display: block;
+          width: 100%;
+          padding: 13px 8px;
+          border: none;
+          background: transparent;
+          color: #aaa;
+          text-align: left;
+          text-decoration: none;
+          font: inherit;
+          font-size: 18px;
+          font-weight: 400;
+          cursor: pointer;
+          transition: color 0.2s;
+
+          &:hover {
+            color: #fff;
+          }
+        }
+
+        .profile-dropdown-logout {
+          margin-top: 4px;
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 프로필 드롭다운 모바일
+@media (max-width: 767px) {
+  .header .header-right .header-myPage {
+    .profile-dropdown {
+      width: min(320px, calc(100vw - 32px));
+      padding: 20px;
+    }
+
+    .profile-dropdown-user {
+      .profile-dropdown-avatar {
+        width: 50px;
+        height: 50px;
+      }
+
+      .profile-dropdown-user-info strong {
+        font-size: 18px;
+      }
+    }
+
+    .profile-dropdown-menu {
+      a,
+      button {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+// #################### footer
+.footer {padding: 60px $padding-main; color: $color-text-sec2;
+  .inner {
+
+    @include tablet {
+      gap: 40px;
+      flex-direction: column;
+    }
+
+    // ############## top
+    .footer-top {@include flex-between();  margin-bottom: 40px;
+
+      @include mobile(440px) {flex-wrap: wrap; gap: 20px; margin-bottom: 20px;}
+
+      .footer-logo {width: 240px;
+        
+        @include tablet {
+          width: clamp(150px, 20vw ,240px);
+        }
+        img {width: 100%;}
+      }
+
+      .footer-inquiry {@include flex-center($gap: 60px, $jc: flex-start); font-size: clamp(18px, 1.52vw ,22px); font-weight: $font-w-SB-600; margin-right: 50px;
+      
+      
+        @include tablet {
+          margin: 0;
+          gap: clamp(1.875em, 5vw, 3.75em);
+          font-size: clamp(14px, 1.5vw ,18px);
+          
+        }
+
+        @include mobile(440px) {width: 100%; justify-content: center;}
+      }
+
+    }
+
+    // ############## meddle
+    .footer-meddle {@include flex-between($ai:flex-start);
+
+      @include tablet {
+        flex-direction: column;
+      }
+
+      .footer-left {font-size: clamp(14px, 1.31vw, 19px);
+
+        .footer-address {line-height: 1.8;}
+
+        @include mobile {
+          font-size: clamp(12px , 1.82vw , 14px);
+        }
+
+      } 
+
+      .footer-right {@include flexCol;
+
+        @include tablet {
+          margin-top: clamp(20px, 3.33vw, 40px);
+          width: 100%;
+        }
+        
+        .footer-info {font-size: clamp(14px, 1.31vw, 19px); margin-block-end: 40px;
+
+          @include mobile {
+            font-size: clamp(12px , 1.82vw , 14px);
+          }
+  
+          &-list {@include flex-center($gap: 60px, $jc: flex-start);
+
+            @include tablet {
+              gap: clamp(1.875rem, 5vw, 3.75rem);
+            }
+
+            @include mobile {
+              gap: clamp(0.625rem, 3.9vw, 1.875rem);
+            }
+            
+            dt {width: 150px;
+
+              @include tablet {
+                width: clamp(50px, 12.5vw, 150px);
+              }
+            }
+            dd {color: $color-text-sec1;}
+  
+          }
+        }
+        
+        .footer-sns {@include flex-center($gap: 10px, $jc: flex-start);
+
+          a {display: block; width: 60px;
+            img {width: 100%;
+            
+            
+            }
+
+            @include tablet {
+              width: clamp(50px, 5vw, 60px);
+            }
+
+            @include mobile {
+              width: clamp(40px, 6.5vw, 50px);
+            }
+          }
+  
+          @include tablet {
+            justify-content: center;
+            gap: clamp(5px, 0.83vw, 10px)
+          }
+        }
+      }
+    }
+    
+    
+
+    // ############## bottom 
+    .footer-bottom {
+      .footer-nav-menu {@include flex($gap: 10px 40px); font-size: clamp(16px, 1.38vw, 20px); margin-top: clamp(30px, 4.17vw ,50px); flex-wrap: wrap;
+
+        @include tablet {
+          justify-content: center;    
+        }
+
+        @include mobile {
+          font-size: clamp(14px, 2.08vw, 16px);    
+        }
+
+      &:first-of-type {font-weight: $font-w-SB-600;}
+    }
+    }
+
+
+  }
+}

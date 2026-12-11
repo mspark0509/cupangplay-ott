@@ -1,0 +1,36 @@
+// API Ninjas team_id → 한글 팀명
+export const nbaTeamNameKo = {
+  "nba-atl": "애틀랜타",
+  "nba-bkn": "브루클린",
+  "nba-bos": "보스턴",
+  "nba-cha": "샬럿",
+  "nba-chi": "시카고",
+  "nba-cle": "클리블랜드",
+  "nba-dal": "댈러스",
+  "nba-den": "덴버",
+  "nba-det": "디트로이트",
+  "nba-gsw": "골든스테이트",
+  "nba-hou": "휴스턴",
+  "nba-ind": "인디애나",
+  "nba-lac": "LA 클리퍼스",
+  "nba-lal": "LA 레이커스",
+  "nba-mem": "멤피스",
+  "nba-mia": "마이애미",
+  "nba-mil": "밀워키",
+  "nba-min": "미네소타",
+  "nba-nop": "뉴올리언스",
+  "nba-nyk": "뉴욕",
+  "nba-okc": "오클라호마시티",
+  "nba-orl": "올랜도",
+  "nba-phi": "필라델피아",
+  "nba-phx": "피닉스",
+  "nba-por": "포틀랜드",
+  "nba-sac": "새크라멘토",
+  "nba-sas": "샌안토니오",
+  "nba-tor": "토론토",
+  "nba-uta": "유타",
+  "nba-was": "워싱턴",
+};
+
+export const getNbaTeamName = (teamId, fallback) =>
+  nbaTeamNameKo[teamId] ?? fallback;

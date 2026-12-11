@@ -1,0 +1,312 @@
+@use "../../../scss/variables" as *;
+@use "../../../scss/mixins" as *;
+
+.my-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+
+    // 프로필 카드
+    .my-profile {
+        width: 100%;
+        padding: 16px;
+        margin-bottom: 16px;
+        background: #202123;
+        border-radius: 8px;
+
+        .my-profile-info {
+            @include flex(null, center, 10px);
+            margin-bottom: 16px;
+
+            .my-avatar {
+                width: 32px;
+                height: 32px;
+                flex-shrink: 0;
+                border-radius: 50%;
+                overflow: hidden;
+
+                background: linear-gradient(135deg,
+                        $color-pri,
+                        $color-sec );
+
+                img {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .my-username {
+                min-width: 0;
+                flex: 1;
+
+                font-family: $font-main;
+                font-size: 18px;
+                font-weight: $font-w-M-500;
+                color: $color-text-pri;
+
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .profile-change {
+                flex-shrink: 0;
+                margin-left: auto;
+                padding: 6px 8px;
+
+                border: 1px solid $color-border-light;
+                border-radius: 8px;
+                background: #303030;
+                color: $color-text-sec1;
+
+                font-family: $font-main;
+                font-size: 14px;
+                white-space: nowrap;
+
+                cursor: pointer;
+
+                &:hover {
+                    background: #404040;
+                    color: $color-text-pri;
+                }
+            }
+        }
+
+
+
+        // 패스 영역
+        .my-premium {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+
+            width: 100%;
+            padding: 0;
+
+            background: transparent;
+            border: none;
+
+            cursor: pointer;
+
+            // 기본 프리미엄 아이콘
+            >img:first-child:not(:last-child) {
+                max-width: 160px;
+                height: auto;
+                object-fit: contain;
+            }
+
+            // 등록된 이용권 로고 목록
+            .my-pass-icons {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: center;
+                flex: 1;
+                gap: 5px;
+                min-width: 0;
+            }
+
+            // 이용권 로고
+            .my-pass-icon {
+                display: block;
+                width: 100%;
+                max-width: 95px;
+                height: 28px;
+                object-fit: contain;
+                object-position: left center;
+            }
+
+            // 오른쪽 화살표
+            >img:last-child {
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0;
+                margin-left: auto;
+                object-fit: contain;
+            }
+        }
+
+
+    }
+
+    // 사이드 메뉴
+    .my-menu {
+        width: 100%;
+        background: #222222;
+        border-radius: 8px;
+        overflow: hidden;
+
+        ul {
+            li {
+                border-bottom: 1px solid $color-border;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                // 일반 링크 + 언어 설정 버튼
+                a,
+                .my-menu-button {
+                    @include flex(null, center);
+
+                    width: 100%;
+                    min-height: 50px;
+                    padding: 0.3em 0.9em;
+
+                    border: none;
+                    border-radius: 0;
+                    background: transparent;
+                    color: $color-text-sec1;
+
+                    font-family: $font-main;
+                    font-size: 16px;
+                    font-weight: $font-w-R-400;
+                    line-height: 1.4;
+                    text-align: left;
+
+                    cursor: pointer;
+                    transition: background 0.2s, color 0.2s;
+
+                    &:hover {
+                        background: #303135;
+                        color: $color-text-pri;
+                    }
+
+                    &:focus-visible {
+                        outline: 2px solid $color-pri;
+                        outline-offset: -2px;
+                    }
+                }
+            }
+        }
+    }
+
+    .my-premium {
+        .my-pass-guide {
+            font-size: 14px;
+            font-weight: 400;
+            color: #aaa;
+            white-space: nowrap;
+        }
+    }
+}
+
+// ========================================
+// 반응형
+// ========================================
+
+// 태블릿
+@media (min-width: 768px) and (max-width: 1279px) {
+    .my-sidebar {
+        width: 200px;
+
+        .my-profile {
+            padding: 12px;
+
+            .my-profile-info {
+                gap: 8px;
+
+                .my-username {
+                    font-size: 16px;
+                }
+
+                .profile-change {
+                    font-size: 13px;
+                }
+            }
+
+            .my-premium {
+                .my-pass-guide {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        .my-menu {
+            ul li {
+
+                a,
+                .my-menu-button {
+                    padding: 0.3em 0.9em;
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+
+}
+
+
+// 모바일
+@media (max-width: 767px) {
+    .my-sidebar {
+        width: 100%;
+
+        // 프로필 카드
+        .my-profile {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 0;
+            background: #202123;
+            border-radius: 8px;
+
+            .my-profile-info {
+                gap: 10px;
+                margin-bottom: 16px;
+
+                .my-avatar {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                .my-username {
+                    font-size: 18px;
+                }
+
+                .profile-change {
+                    font-size: 14px;
+                    padding: 6px 8px;
+                }
+            }
+
+            // 구독 패스 영역
+            .my-premium {
+                .my-pass-guide {
+                    font-size: 16px;
+                    white-space: normal;
+                    text-align: left;
+                }
+
+                .my-pass-icons {
+                    gap: 8px;
+                }
+
+                .my-pass-icon {
+                    max-width: 85px;
+                    height: 24px;
+                }
+            }
+        }
+
+        // 메뉴 카드
+        .my-menu {
+            width: 100%;
+            background: #202123;
+            border-radius: 12px;
+
+            ul {
+                li {
+
+                    a,
+                    .my-menu-button {
+                        min-height: 56px;
+                        padding: 0.3em 0.9em;
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+    }
+}

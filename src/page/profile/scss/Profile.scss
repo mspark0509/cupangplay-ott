@@ -1,0 +1,644 @@
+@use "../../../scss/variables" as *;
+
+.profile-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: $color-bg;
+    color: $color-text-pri;
+
+    // 상단 로고
+
+    // 상단 로고
+    .profile-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 95px;
+        padding-inline: $padding-main;
+
+        display: flex;
+        align-items: center;
+
+        a {
+            display: block;
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+
+    // 중앙 콘텐츠
+    .profile-select-inner {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 120px 24px 80px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        h2 {
+            margin-bottom: 36px;
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+
+    // 프로필 목록
+    .profile-list {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    // 프로필 추가
+    .profile-add {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 120px;
+        color: $color-text-sec1;
+        text-decoration: none;
+
+        .profile-add-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #3c3c3c;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 36px;
+            font-weight: 300;
+            color: #fff;
+            transition: background 0.2s;
+        }
+
+        &:hover .profile-add-icon {
+            background: #555;
+        }
+
+        .profile-add-text {
+            font-size: 16px;
+        }
+    }
+
+    // 수정 / 완료 버튼
+    .profile-edit-btn {
+        width: 145px;
+        height: 45px;
+        margin-top: 48px;
+        padding: 0.3em 0.9em;
+
+        border: none;
+        border-radius: 8px;
+        background: #3c3c3c;
+        color: #fff;
+
+        font-family: $font-main;
+        font-size: 16px;
+        font-weight: 500;
+
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+            background: $color-pri;
+        }
+    }
+
+    // 상태 메시지
+    .profile-message {
+        margin-top: 24px;
+        color: $color-text-sec2;
+        font-size: 16px;
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    .profile-error {
+        margin-top: 16px;
+        color: #ff7777;
+        font-size: 16px;
+        text-align: center;
+    }
+}
+
+
+
+// 프로필 생성 화면
+.profile-page {
+    .profile-create-inner {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 120px 40px 80px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        >h2 {
+            margin-bottom: 36px;
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+}
+
+
+
+
+/* 프로필 수정 화면 */
+.profile-page {
+    .profile-edit {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 120px 24px 80px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        >h2 {
+            margin-bottom: 12px;
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        >p {
+            margin-bottom: 36px;
+            color: $color-text-sec1;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        // 프로필 삭제 버튼
+        .profile-delete-button {
+            width: 145px;
+            height: 45px;
+            margin-top: 24px;
+            padding: 0.3em 0.9em;
+            border: 1px solid #666;
+            border-radius: 8px;
+            background: transparent;
+            color: $color-text-sec1;
+            font-family: $font-main;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:hover {
+                border-color: #ff7777;
+                color: #ff7777;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+    }
+}
+
+/* 프로필 수정 화면 - 모바일 */
+
+
+
+/* 좋아하는 장르 선택 */
+.profile-page {
+
+
+    .genre-select {
+        width: 100%;
+        max-width: 1488px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        h2 {
+            margin-bottom: 40px;
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+
+
+
+
+    .genre-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 20px;
+
+        width: 100%;
+        max-width: 1488px;
+        height: 530px;
+        padding: 24px;
+
+        // background: #262626;
+        border-radius: 8px;
+    }
+
+    .genre-item {
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+
+        border: 1px solid #555;
+        border-radius: 8px;
+        background: #292929;
+        color: $color-text-pri;
+
+        font-family: $font-main;
+        font-size: 20px;
+        font-weight: 500;
+
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+
+        &:hover {
+            border-color: $color-pri;
+        }
+
+        &.active {
+            border-color: $color-pri;
+            background: $color-pri;
+            color: $color-text-pri;
+        }
+    }
+
+
+
+
+    .genre-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 36px;
+
+        button {
+            width: 145px;
+            height: 45px;
+            padding: 0.3em 0.9em;
+            flex-shrink: 0;
+
+            border: none;
+            border-radius: 8px;
+            background: #3c3c3c;
+            color: $color-text-pri;
+
+            font-family: $font-main;
+            font-size: 16px;
+            font-weight: 500;
+
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &.step-primary {
+                background: $color-pri;
+            }
+
+            &:hover:not(:disabled) {
+                filter: brightness(1.15);
+            }
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+}
+
+
+/* 좋아하는 콘텐츠 선택 */
+.profile-page {
+
+
+    .content-select {
+        width: 100%;
+        max-width: 1488px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        >h2 {
+            margin-bottom: 12px;
+            font-size: 36px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        >p {
+            margin-bottom: 24px;
+            color: $color-text-sec1;
+            font-size: 16px;
+            text-align: center;
+        }
+    }
+
+    // 콘텐츠 목록
+    .content-grid {
+        width: 100%;
+        max-width: 1488px;
+        height: 65vh;
+        max-height: 750px;
+
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-auto-rows: max-content;
+        column-gap: 24px;
+        row-gap: 20px;
+
+        padding: 24px;
+
+        // background: #262626;
+        border-radius: 8px;
+
+        overflow-y: auto;
+
+        // 피드백 페이지와 동일한 스크롤바
+        scrollbar-width: thin;
+        scrollbar-color: #555b63 #101113;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #101113;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #555b63;
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: #777d85;
+        }
+    }
+
+    // 콘텐츠 썸네일
+    .content-item {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        padding: 0;
+
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background: #292929;
+
+        overflow: hidden;
+        cursor: pointer;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &:hover {
+            border-color: #aaa;
+        }
+
+        &.active {
+            border-color: $color-pri;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 120, 255, 0.35);
+            }
+        }
+    }
+
+
+
+    .content-check {
+        position: absolute;
+        z-index: 1;
+        top: 8px;
+        right: 8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: $color-pri;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .content-status {
+        margin: 30px 0;
+        color: $color-text-sec1;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    // 콘텐츠 선택 다음 / 이전 버튼
+    .content-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
+
+        button {
+            width: 145px;
+            height: 45px;
+            padding: 0.3em 0.9em;
+            flex-shrink: 0;
+
+            border: none;
+            border-radius: 8px;
+            background: #3c3c3c;
+            color: $color-text-pri;
+
+            font-family: $font-main;
+            font-size: 16px;
+            font-weight: 500;
+
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &.step-primary {
+                background: $color-pri;
+            }
+
+            &:hover:not(:disabled) {
+                filter: brightness(1.15);
+            }
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+
+}
+
+// 태블릿
+@media (min-width: 768px) and (max-width: 1279px) {
+    .profile-page {
+
+        .profile-select-inner h2,
+        .profile-create-inner>h2,
+        .profile-edit>h2,
+        .genre-select h2,
+        .content-select>h2 {
+            font-size: 34px;
+        }
+
+        .genre-item {
+            font-size: 16px;
+        }
+
+        .genre-list {
+            height: auto;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: auto;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .genre-item {
+            min-height: 75px;
+        }
+
+        .content-grid {
+            height: 60vh;
+            max-height: 650px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            padding: 16px;
+        }
+
+    }
+}
+
+// 모바일
+@media (max-width: 767px) {
+    .profile-page {
+        .profile-header {
+            height: 75px;
+            padding-inline: 20px;
+
+            a {
+                width: 140px;
+            }
+        }
+
+        .profile-select-inner {
+            padding: 110px 20px 60px;
+
+            h2 {
+                font-size: 28px;
+                margin-bottom: 28px;
+            }
+        }
+
+        .profile-list {
+            gap: 20px;
+        }
+
+        .profile-add {
+            width: 90px;
+
+            .profile-add-icon {
+                width: 90px;
+                height: 90px;
+                font-size: 36px;
+            }
+
+            .profile-add-text {
+                font-size: 16px;
+            }
+        }
+
+
+        .profile-create-inner {
+            padding: 110px 20px 60px;
+
+            >h2 {
+                font-size: 32px;
+                margin-bottom: 28px;
+            }
+        }
+
+
+        .profile-edit {
+            padding: 110px 20px 60px;
+
+            >h2 {
+                font-size: 32px;
+            }
+
+            >p {
+                font-size: 16px;
+                margin-bottom: 28px;
+            }
+        }
+
+
+        .genre-list {
+            height: auto;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: auto;
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .genre-item {
+            min-height: 60px;
+            font-size: 14px;
+        }
+
+        .content-grid {
+            height: auto;
+            max-height: 60vh;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 12px;
+        }
+
+    }
+}
